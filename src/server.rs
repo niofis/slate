@@ -33,6 +33,13 @@ async fn index(
     req: HttpRequest,
 ) -> impl Responder {
     let route = req.path().to_string();
+
+    if route == stats.stats_path() {
+        return HttpResponse::Ok()
+            .append_header(("Content-Type", "text/html"))
+            .body(crate::stats_view::render(&stats.get_summary()));
+    }
+
     let method = req.method().to_string();
     let client_ip = req
         .connection_info()

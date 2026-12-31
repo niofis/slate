@@ -6,6 +6,7 @@ mod content_manager;
 mod file_system;
 mod server;
 mod stats;
+mod stats_view;
 mod templating;
 mod types;
 mod web_content;
